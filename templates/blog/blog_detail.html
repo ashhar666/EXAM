@@ -1,0 +1,31 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>{{ blog.title }}</h2>
+
+<p class="text-muted">
+By {{ blog.author.username }} | {{ blog.date }}
+</p>
+
+{% if blog.image %}
+<img src="{{ blog.image.url }}" class="img-fluid mb-3">
+{% endif %}
+
+<p>{{ blog.content }}</p>
+
+{% if user == blog.author %}
+<a href="{% url 'blog_edit' blog.pk %}" class="btn btn-warning">
+Update
+</a>
+
+<a href="{% url 'blog_delete' blog.pk %}" class="btn btn-danger">
+Delete
+</a>
+{% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Register</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        .form-box {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .error-msg, .alert-error {
+            color: red;
+            margin-top: 5px;
+        }
+        .alert-success {
+            color: green;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .bottom-link {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="form-box">
+    <h2>User Registration</h2>
+
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <div class="alert-success">{{ message }}</div>
+        {% else %}
+            <div class="alert-error">{{ message }}</div>
+        {% endif %}
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="section-title">Login Details</div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter username"
+                   value="{{ login.username.value|default:'' }}" required>
+            {% if login.username.errors %}
+                <div class="error-msg">{{ login.username.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password1"
+                   placeholder="Enter password" required>
+            {% if login.password1.errors %}
+                <div class="error-msg">{{ login.password1.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" name="password2"
+                   placeholder="Confirm password" required>
+            {% if login.password2.errors %}
+                <div class="error-msg">{{ login.password2.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="section-title">Personal Details</div>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter full name"
+                   value="{{ users.name.value|default:'' }}" required>
+            {% if users.name.errors %}
+                <div class="error-msg">{{ users.name.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter email"
+                   value="{{ users.email.value|default:'' }}" required>
+            {% if users.email.errors %}
+                <div class="error-msg">{{ users.email.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Place</label>
+            <input type="text" name="place"
+                   placeholder="Enter your place"
+                   value="{{ users.place.value|default:'' }}" required>
+            {% if users.place.errors %}
+                <div class="error-msg">{{ users.place.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="bottom-link">
+        Already have an account?
+        <a href="{% url 'login_page' %}">Login here</a>
+    </div>
+</div>
+</body>
+</html>

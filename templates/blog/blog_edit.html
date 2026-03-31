@@ -1,0 +1,64 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card w-100">
+            <div class="card-body">
+                <h4 class="card-title mb-4"> Edit Blog</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"> Title</label>
+                        <input type="text" name="title"
+                               class="form-control"
+                               value="{{ form.title.value|default:'' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"> Content</label>
+                        <textarea name="content"
+                                  class="form-control"
+                                  rows="7"
+                                  required>{{ form.content.value|default:'' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">️ Image</label>
+                        {% if form.instance.image %}
+                            <div class="mb-2">
+                                <small class="text-muted">Current Image:</small><br>
+                                <img src="{{ form.instance.image.url }}"
+                                     style="width:100px; height:70px;
+                                            object-fit:cover; border-radius:6px;">
+                            </div>
+                        {% endif %}
+                        <input type="file" name="image"
+                               class="form-control" accept="image/*">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"> Date</label>
+                        <input type="date" name="date"
+                               class="form-control"
+                               value="{{ form.date.value|default:'' }}"
+                               required>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning">
+                         Update Blog
+                    </button>
+                    <a href="{% url 'blog_list' %}"
+                       class="btn btn-outline-danger ms-2">
+                        Cancel
+                    </a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

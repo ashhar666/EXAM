@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Blog</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif; background: #f0f2f5;
+            display: flex; justify-content: center;
+            align-items: center; min-height: 100vh;
+        }
+        .box {
+            background: white; padding: 40px; border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 450px; text-align: center;
+        }
+        h2 { color: #e74c3c; margin-bottom: 15px; }
+        p { color: #555; margin-bottom: 25px; font-size: 16px; }
+        .btn-delete {
+            background: #e74c3c; color: white;
+            padding: 10px 25px; border: none;
+            border-radius: 8px; font-size: 16px; cursor: pointer;
+        }
+        .btn-cancel {
+            color: #3498db; text-decoration: none; margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>🗑️ Delete Blog</h2>
+    <p>Are you sure you want to delete
+        <strong>"{{ blog.title }}"</strong>?
+    </p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn-delete">
+            Yes, Delete
+        </button>
+        <a href="{% url 'blog_list' %}" class="btn-cancel">
+            Cancel
+        </a>
+    </form>
+</div>
+</body>
+</html>
